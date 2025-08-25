@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple E-Commerce</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+    header {
+      background-color: #333;
+      color: #fff;
+      padding: 15px 30px;
+      text-align: center;
+    }
+    nav input[type="text"] {
+      width: 300px;
+      padding: 8px;
+      margin: 10px auto;
+      display: block;
+    }
+    .categories {
+      display: flex;
+      justify-content: center;
+      background-color: #fff;
+      padding: 10px;
+      gap: 20px;
+    }
+    .categories button {
+      padding: 10px 20px;
+      background-color: #eee;
+      border: none;
+      cursor: pointer;
+    }
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+    .product-card {
+      background-color: #fff;
+      width: 200px;
+      padding: 15px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .product-card img {
+      width: 100%;
+      height: auto;
+    }
+    .product-card h3 {
+      font-size: 16px;
+      margin: 10px 0;
+    }
+    .product-card button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My E-Commerce Store</h1>
+  </header>
+
+  <nav>
+    <input type="text" placeholder="Search for products..." onkeyup="searchProducts(this.value)">
+  </nav>
+
+  <div class="categories">
+    <button onclick="filterCategory('All')">All</button>
+    <button onclick="filterCategory('Clothing')">Clothing</button>
+    <button onclick="filterCategory('Electronics')">Electronics</button>
+    <button onclick="filterCategory('Books')">Books</button>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+    <!-- Sample products -->
+    <div class="product-card" data-category="Clothing">
+      <img src="https://via.placeholder.com/150" alt="Product">
+      <h3>Men's T-Shirt</h3>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product-card" data-category="Electronics">
+      <img src="https://via.placeholder.com/150" alt="Product">
+      <h3>Bluetooth Speaker</h3>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product-card" data-category="Books">
+      <img src="https://via.placeholder.com/150" alt="Product">
+      <h3>UI/UX Design Guide</h3>
+      <button>Add to Cart</button>
+    </div>
+    <!-- Add more products as needed -->
+  </div>
+
+  <script>
+    function filterCategory(category) {
+      const products = document.querySelectorAll('.product-card');
+      products.forEach(product => {
+        const prodCategory = product.getAttribute('data-category');
+        product.style.display = (category === 'All' || prodCategory === category) ? 'block' : 'none';
+      });
+    }
+
+    function searchProducts(query) {
+      const products = document.querySelectorAll('.product-card');
+      products.forEach(product => {
+        const title = product.querySelector('h3').textContent.toLowerCase();
+        product.style.display = title.includes(query.toLowerCase()) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
